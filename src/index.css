@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --bg-midnight: #0b0a0c;
+  --bg-charcoal: #131114;
+  --bg-elevated: #1b171b;
+  --ink-ivory: #f4efe6;
+  --ink-muted: #b8afa3;
+  --ink-dim: #7b7268;
+  --accent-rose: #c98e92;
+  --accent-champagne: #d6bfa0;
+  --rule-hairline: rgba(214, 191, 160, 0.16);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-midnight);
+    color: var(--ink-ivory);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-midnight);
+    color: var(--ink-ivory);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(201, 142, 146, 0.32);
+    color: var(--ink-ivory);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-champagne);
+    outline-offset: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-midnight);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(214, 191, 160, 0.25);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(201, 142, 146, 0.45);
+  }
+}
+
+.font-display {
+  font-family: 'Bodoni Moda', Georgia, serif;
+}
+
+.font-letter {
+  font-family: 'EB Garamond', Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Photographic film treatment */
+.photo-film {
+  filter: contrast(1.03) saturate(0.94) brightness(0.96);
+  transition: filter 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-film:hover {
+  filter: contrast(1.05) saturate(1) brightness(1);
+}
+
+/* Custom desktop cursor */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Subtle breathing ember */
+@keyframes emberPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.animate-ember {
+  animation: emberPulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember {
+    animation: none;
+  }
+
+  .photo-film {
+    transition: none;
+  }
+}
+
